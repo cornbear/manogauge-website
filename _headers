@@ -1,0 +1,23 @@
+# Cloudflare Pages headers
+# Force revalidation on source-of-truth files so deploys aren't blocked by CDN cache.
+# Browsers will check ETag/Last-Modified each request — 304 if unchanged (cheap), fresh if changed.
+
+/styles.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.jsx
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Images can stay long-cached — never edited
+/images/*
+  Cache-Control: public, max-age=2592000, immutable
+
+# Security headers — all pages
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
